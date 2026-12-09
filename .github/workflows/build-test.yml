@@ -7,13 +7,19 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   lint_test:
+    permissions:
+      contents: read
     name: Lint tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
@@ -22,10 +28,14 @@ jobs:
         shell: bash
         run: scripts/lint.sh
   unit_test:
+    permissions:
+      contents: read
     name: Unit tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@v3
         with:
           go-version: '~1.21.7'
@@ -33,16 +43,19 @@ jobs:
         env:
           CGO_CFLAGS: "-O -D__BLST_PORTABLE__" # Set the CGO flags to use the portable version of BLST
   e2e_test:
+    permissions:
+      contents: read
     name: e2e tests
     runs-on: ${{ matrix.os }}
     strategy:
         matrix:
-            os: [ubuntu-22.04, macos-14]
+            os: [ubuntu-22.04, macos-15]
     steps:
       - name: Git checkout
         uses: actions/checkout@v3
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Set up Go
         uses: actions/setup-go@v3
         with:
