@@ -40,3 +40,23 @@ func TestSetJSONKey(t *testing.T) {
 	err = json.Unmarshal([]byte(ss), &m)
 	require.NoError(t, err)
 }
+
+func TestSetJSONKeyNullBody(t *testing.T) {
+	got, err := SetJSONKey("null", "track-subnets", "a,b")
+	if err != nil {
+		t.Fatalf("SetJSONKey returned error: %v", err)
+	}
+	if got != `{"track-subnets":"a,b"}` {
+		t.Fatalf("SetJSONKey = %s, want {\"track-subnets\":\"a,b\"}", got)
+	}
+}
+
+func TestCombineJSONsNullBase(t *testing.T) {
+	got, err := CombineJSONs("null", `{"a":"1"}`)
+	if err != nil {
+		t.Fatalf("CombineJSONs returned error: %v", err)
+	}
+	if got != `{"a":"1"}` {
+		t.Fatalf("CombineJSONs = %s, want {\"a\":\"1\"}", got)
+	}
+}
