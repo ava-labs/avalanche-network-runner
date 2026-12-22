@@ -13,6 +13,9 @@ func SetJSONKey(jsonBody string, k string, v string) (string, error) {
 	if err := json.Unmarshal([]byte(jsonBody), &config); err != nil {
 		return "", err
 	}
+	if config == nil {
+		config = map[string]interface{}{}
+	}
 
 	if v == "" {
 		delete(config, k)
@@ -31,6 +34,9 @@ func CombineJSONs(baseJSON string, addedJSON string) (string, error) {
 	var baseConfig map[string]interface{}
 	if err := json.Unmarshal([]byte(baseJSON), &baseConfig); err != nil {
 		return "", err
+	}
+	if baseConfig == nil {
+		baseConfig = map[string]interface{}{}
 	}
 	var addedConfig map[string]interface{}
 	if err := json.Unmarshal([]byte(addedJSON), &addedConfig); err != nil {
